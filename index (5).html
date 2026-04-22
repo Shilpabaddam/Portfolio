@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shilpa Baddam (PMP)® — PMO & Program Governance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d1117; --bg2: #111827; --bg3: #1a2234;
+      --gold: #c9a96e; --gold2: #e8c98a; --gold-dim: rgba(201,169,110,0.12);
+      --text: #f0ece4; --text-dim: #6b7280; --text-mid: #9ca3af;
+      --border: rgba(201,169,110,0.2); --border-faint: rgba(255,255,255,0.07);
+      --shadow: 0 2px 16px rgba(0,0,0,0.3); --shadow-hov: 0 12px 40px rgba(0,0,0,0.5);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+    body::after { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse at 10% 20%, rgba(134,170,134,0.04) 0%, transparent 50%), radial-gradient(ellipse at 90% 80%, rgba(154,107,46,0.04) 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, rgba(100,130,200,0.03) 0%, transparent 60%); pointer-events: none; z-index: 0; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 5%; border-bottom: 1px solid var(--border-faint); backdrop-filter: blur(20px); background: rgba(13,17,23,0.88); }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; letter-spacing: 0.08em; color: var(--gold); text-decoration: none; font-weight: 600; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); text-decoration: none; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--gold); }
+
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; background: linear-gradient(135deg, #1e2d4a 0%, #162238 60%, #0f1a2e 100%); }
+    .hero-left { padding: 14rem 5% 10rem 7%; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
+    .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold2); margin-bottom: 1.8rem; display: flex; align-items: center; gap: 0.8rem; }
+    .hero-eyebrow::before { content: ''; width: 2.5rem; height: 1px; background: var(--gold2); }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem, 6vw, 5.5rem); font-weight: 300; line-height: 1.05; margin-bottom: 0.3rem; color: #f0ece4; }
+    h1 em { font-style: italic; color: var(--gold2); }
+    .hero-title { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(240,236,228,0.6); margin: 1.5rem 0 2rem; }
+    .hero-summary { font-size: 1rem; color: rgba(240,236,228,0.72); max-width: 42ch; line-height: 1.8; border-left: 1px solid rgba(184,129,63,0.4); padding-left: 1.5rem; margin-bottom: 3rem; }
+    .hero-cta { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 2rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; border-radius: 3px; transition: all 0.3s; cursor: pointer; border: none; }
+    .btn-primary { background: #1e2d4a; color: #f0ece4; border: 1px solid rgba(240,236,228,0.2); font-weight: 500; }
+    .btn-primary:hover { background: #243555; border-color: rgba(240,236,228,0.35); }
+    .btn-icon { background: transparent; color: rgba(240,236,228,0.7); border: 1px solid rgba(240,236,228,0.2); padding: 0.8rem 1rem; border-radius: 3px; }
+    .btn-icon:hover { border-color: var(--gold2); color: var(--gold2); background: var(--gold-dim); }
+    .btn-resume { background: transparent; color: var(--gold2); border: 1px solid rgba(201,169,110,0.4); font-weight: 400; }
+    .btn-resume:hover { background: var(--gold-dim); border-color: var(--gold2); }
+    .btn-ghost { background: transparent; color: rgba(240,236,228,0.85); border: 1px solid rgba(240,236,228,0.25); }
+    .btn-ghost:hover { border-color: var(--gold2); color: var(--gold2); background: rgba(184,129,63,0.1); }
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-right::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #1e2d4a 0%, transparent 35%); z-index: 1; }
+    .hero-graphic { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .hero-circle-outer { width: 480px; height: 480px; border-radius: 50%; border: 1px solid rgba(184,129,63,0.2); display: flex; align-items: center; justify-content: center; animation: spin 30s linear infinite; position: relative; }
+    .hero-circle-inner { width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba(184,129,63,0.15); display: flex; align-items: center; justify-content: center; }
+    /* PHOTO FRAME - no rotation on photo itself */
+    .hero-photo-wrap { width: 220px; height: 220px; border-radius: 50%; position: relative; }
+    .hero-photo-wrap::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: conic-gradient(var(--gold2) 0deg, #c9944e 120deg, rgba(201,169,110,0.2) 200deg, var(--gold2) 360deg); z-index: 0; }
+    .hero-photo-wrap::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; background: #162238; z-index: 1; }
+    .hero-photo { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; object-position: top center; position: relative; z-index: 2; display: block; }
+    .hero-photo-placeholder { width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(201,169,110,0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 2; gap: 0.4rem; }
+    .hero-photo-placeholder span { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--gold2); line-height: 1; }
+    .hero-photo-placeholder small { font-family: 'DM Mono', monospace; font-size: 0.45rem; letter-spacing: 0.2em; color: rgba(240,236,228,0.4); text-transform: uppercase; text-align: center; padding: 0 1rem; }
+    .hero-pmp { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold2); text-align: center; line-height: 1.2; }
+    .hero-pmp small { display: block; font-family: 'DM Mono', monospace; font-size: 0.5rem; letter-spacing: 0.2em; color: rgba(240,236,228,0.5); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .stats-bar { position: absolute; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid rgba(255,255,255,0.08); z-index: 2; background: rgba(15,22,38,0.5); backdrop-filter: blur(10px); }
+    .stat-item { padding: 1.8rem 5%; border-right: 1px solid rgba(255,255,255,0.07); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--gold2); line-height: 1; margin-bottom: 0.3rem; }
+    .stat-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(240,236,228,0.5); }
+
+    section { padding: 7rem 7%; position: relative; z-index: 1; }
+    .section-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 4rem; }
+    .section-num { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--gold); letter-spacing: 0.2em; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 300; color: var(--text); }
+    .section-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* ABOUT */
+    #about { background: var(--bg2); position: relative; }
+    #about::before { content: ''; position: absolute; top: -60px; right: 10%; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(201,169,110,0.05) 0%, transparent 70%); pointer-events: none; }
+    .about-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: center; }
+    .about-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .about-left h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 300; line-height: 1.1; }
+    .about-left h2 em { font-style: italic; color: var(--gold); }
+    .about-sub { margin-top: 1.2rem; font-size: 0.8rem; color: var(--text-dim); font-family: 'DM Mono', monospace; letter-spacing: 0.08em; line-height: 1.9; }
+    .about-right { background: var(--bg3); border: 1px solid var(--border-faint); border-radius: 4px; padding: 2.8rem; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .about-right::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold2), transparent); }
+    .about-right p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.9; margin-bottom: 1.4rem; }
+    .about-right p:last-of-type { margin-bottom: 0; }
+    .about-right p strong { color: var(--gold); font-weight: 600; }
+    .about-highlights { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.8rem; padding-top: 1.8rem; border-top: 1px solid var(--border-faint); }
+    .about-highlight { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); padding: 0.35rem 0.9rem; border: 1px solid rgba(201,169,110,0.3); border-radius: 2px; background: var(--gold-dim); }
+
+    /* EXPERTISE */
+    #expertise { background: var(--bg); position: relative; }
+    #expertise::before { content: ''; position: absolute; bottom: -40px; left: 5%; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(201,169,110,0.04) 0%, transparent 70%); pointer-events: none; }
+    .expertise-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 1.5rem; }
+    .expertise-card { padding: 2rem; border: 1px solid var(--border-faint); background: var(--bg3); border-radius: 4px; transition: all 0.35s; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .expertise-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--gold); transition: height 0.4s; }
+    .expertise-card:hover::before { height: 100%; }
+    .expertise-card:hover { border-color: var(--border); box-shadow: var(--shadow-hov); transform: translateY(-2px); }
+    .expertise-icon { font-size: 1.6rem; margin-bottom: 1rem; color: var(--gold); }
+    .expertise-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.8rem; color: var(--text); }
+    .expertise-card p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.7; }
+
+    /* EXPERIENCE */
+    #experience { background: var(--bg2); position: relative; }
+    #experience::before { content: ''; position: absolute; top: 0; right: 0; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(201,169,110,0.04) 0%, transparent 65%); pointer-events: none; }
+    .exp-timeline { position: relative; }
+    .exp-timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .exp-item { padding-left: 3rem; margin-bottom: 1.2rem; position: relative; }
+    .exp-item::before { content: ''; position: absolute; left: -5px; top: 1.5rem; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 3px solid var(--bg2); z-index: 1; }
+    .exp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.8rem; background: var(--bg3); border: 1px solid var(--border-faint); border-radius: 4px; cursor: pointer; transition: border-color 0.3s, box-shadow 0.3s; user-select: none; box-shadow: var(--shadow); }
+    .exp-header:hover { border-color: var(--border); box-shadow: var(--shadow-hov); }
+    .exp-header.open { border-color: var(--border); box-shadow: var(--shadow); border-bottom-color: transparent; border-radius: 4px 4px 0 0; background: #fdfcfa; }
+    .exp-header-left { flex: 1; }
+    .exp-meta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
+    .exp-company { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--text); font-weight: 600; }
+    .exp-period { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; color: var(--gold); padding: 0.2rem 0.7rem; border: 1px solid var(--border); border-radius: 2px; background: var(--gold-dim); }
+    .exp-role { font-size: 0.88rem; color: var(--text-mid); letter-spacing: 0.02em; font-weight: 400; }
+    .exp-location { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--text-dim); letter-spacing: 0.1em; margin-top: 0.2rem; }
+    .exp-chevron { width: 28px; height: 28px; flex-shrink: 0; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 0.6rem; transition: transform 0.35s, background 0.3s; margin-top: 0.3rem; }
+    .exp-header.open .exp-chevron { transform: rotate(180deg); background: var(--gold-dim); }
+    .exp-body { max-height: 0; overflow: hidden; transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1); background: #fdfcfa; border: 1px solid var(--border); border-top: none; border-radius: 0 0 4px 4px; }
+    .exp-body.open { max-height: 1400px; }
+    .exp-body-inner { padding: 1.5rem 1.8rem 1.8rem; }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .exp-bullets li { display: flex; gap: 1rem; align-items: flex-start; font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; }
+    .bullet-num { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--gold); background: var(--gold-dim); border: 1px solid var(--border); border-radius: 2px; padding: 0.15rem 0.45rem; min-width: 28px; text-align: center; margin-top: 0.25rem; flex-shrink: 0; }
+
+    /* PROJECTS */
+    #projects { background: var(--bg); position: relative; padding-left: 3%; padding-right: 3%; }
+    #projects::before { content: ''; position: absolute; top: -80px; left: 50%; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(201,169,110,0.03) 0%, transparent 70%); pointer-events: none; }
+    /* SKILLS */
+    #skills { background: var(--bg2); position: relative; }
+    /* CERTIFICATIONS */
+    #certifications { background: var(--bg); position: relative; }
+    #certifications::before { content: ''; position: absolute; top: -60px; left: 20%; width: 350px; height: 350px; border-radius: 50%; background: radial-gradient(circle, rgba(201,169,110,0.04) 0%, transparent 65%); pointer-events: none; }
+    .projects-grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 1.4rem; width: 100%; }
+    .project-card { background: #1a2234; border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.35s, box-shadow 0.35s; position: relative; }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.5); border-color: rgba(201,169,110,0.2); }
+    .project-relevance { position: absolute; top: 0.9rem; right: 0.9rem; font-family: 'DM Mono', monospace; font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.2rem 0.65rem; border-radius: 20px; font-weight: 500; z-index: 2; }
+    .rel-ai { background: linear-gradient(90deg, #6366f1, #8b5cf6); color: #fff; }
+    .rel-hot { background: linear-gradient(90deg, #ef4444, #f97316); color: #fff; }
+    .rel-trend { background: linear-gradient(90deg, #0284c7, #0ea5e9); color: #fff; }
+    .rel-core { background: linear-gradient(90deg, var(--gold), var(--gold2)); color: #0d1117; }
+    .project-banner { height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold2)); }
+    .project-banner.teal { background: linear-gradient(90deg, #0d9488, #0891b2); }
+    .project-banner.blue { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+    .project-banner.rose { background: linear-gradient(90deg, #e11d48, #db2777); }
+    .project-banner.emerald { background: linear-gradient(90deg, #059669, #10b981); }
+    .project-banner.violet { background: linear-gradient(90deg, #7c3aed, #9333ea); }
+    .project-banner.amber { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .project-banner.sky { background: linear-gradient(90deg, #0284c7, #0ea5e9); }
+    .project-body { padding: 1.5rem 1.6rem 1.4rem; flex: 1; display: flex; flex-direction: column; gap: 0.75rem; }
+    .project-meta { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+    .project-org { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); padding: 0.2rem 0.6rem; border: 1px solid rgba(201,169,110,0.3); border-radius: 2px; background: rgba(201,169,110,0.1); }
+    .project-year { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; }
+    .project-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: #f0ece4; line-height: 1.3; }
+    .project-desc { font-size: 0.83rem; color: rgba(255,255,255,0.62); line-height: 1.75; flex: 1; }
+    .project-outcomes { margin-top: 0.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .project-outcome { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.76rem; color: rgba(255,255,255,0.5); }
+    .project-outcome::before { content: '↗'; color: var(--gold); font-size: 0.7rem; margin-top: 0.1rem; flex-shrink: 0; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.07); margin-top: 0.4rem; }
+    .project-tag { font-size: 0.65rem; font-family: 'DM Mono', monospace; letter-spacing: 0.05em; padding: 0.2rem 0.6rem; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 2px; color: rgba(255,255,255,0.55); }
+
+    /* SKILLS */
+    #skills { background: var(--bg2); position: relative; }
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .skill-group h3 { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .skill-tag { font-size: 0.75rem; padding: 0.35rem 0.9rem; border: 1px solid var(--border-faint); border-radius: 20px; color: var(--text-mid); background: rgba(255,255,255,0.06); transition: all 0.25s; cursor: default; }
+    .skill-tag:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+    .skill-tag.highlight { border-color: var(--border); color: var(--gold2); background: var(--gold-dim); font-weight: 500; }
+
+    /* CERTIFICATIONS */
+    #certifications { background: var(--bg); position: relative; }
+    #certifications::before { content: ''; position: absolute; top: -60px; left: 20%; width: 350px; height: 350px; border-radius: 50%; background: radial-gradient(circle, rgba(201,169,110,0.04) 0%, transparent 65%); pointer-events: none; }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1.5rem; }
+    .cert-card { padding: 2rem; border: 1px solid var(--border-faint); background: var(--bg3); border-radius: 4px; display: flex; flex-direction: column; gap: 0.8rem; transition: transform 0.3s, box-shadow 0.3s; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .cert-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hov); }
+    .cert-featured { border-color: var(--border); background: linear-gradient(135deg, #1e2234 0%, #1a1f2e 100%); }
+    .cert-featured::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold2)); }
+    .cert-badge { width: 42px; height: 42px; border-radius: 50%; background: var(--gold-dim); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--gold); }
+    .cert-badge-ai { background: var(--gold-dim); border-color: var(--border); font-size: 1.1rem; }
+    .cert-new-badge { position: absolute; top: 1rem; right: 1rem; font-family: 'DM Mono', monospace; font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; background: var(--gold); color: #0d1117; padding: 0.2rem 0.6rem; border-radius: 20px; }
+    .cert-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--text); font-weight: 600; }
+    .cert-card p { font-size: 0.78rem; color: var(--text-dim); font-family: 'DM Mono', monospace; letter-spacing: 0.05em; }
+
+    /* EDUCATION */
+    #education { background: var(--bg2); }
+    .edu-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 600px; }
+    .edu-card { padding: 2.5rem; border: 1px solid var(--border-faint); background: var(--bg3); border-radius: 4px; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .edu-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .edu-degree { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--text); margin-bottom: 0.5rem; font-weight: 600; }
+    .edu-school { font-size: 0.88rem; color: var(--gold); margin-bottom: 0.3rem; font-weight: 500; }
+    .edu-detail { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--text-mid); letter-spacing: 0.08em; }
+
+    /* CONTACT */
+    #contact { background: #1e2d4a; text-align: center; }
+    .contact-center { max-width: 700px; margin: 0 auto; }
+    .contact-h-top { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 300; color: #f0ece4; line-height: 1.0; }
+    .contact-h-italic { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 300; font-style: italic; color: var(--gold2); line-height: 1.15; margin-bottom: 2rem; }
+    .contact-tagline { font-size: 0.92rem; color: rgba(240,236,228,0.6); line-height: 1.8; margin-bottom: 2.5rem; }
+    .contact-links-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem; }
+    .contact-chip { display: inline-flex; align-items: center; gap: 0.7rem; font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; color: rgba(240,236,228,0.7); text-decoration: none; padding: 0.75rem 1.4rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 3px; transition: all 0.3s; }
+    .contact-chip:hover { border-color: var(--gold2); color: var(--gold2); background: rgba(184,129,63,0.12); }
+    .contact-chip span { color: var(--gold2); }
+    .contact-send { display: inline-flex; font-size: 0.75rem; letter-spacing: 0.2em; background: var(--gold2); color: #1a1714; border-color: var(--gold2); font-weight: 500; }
+    .contact-send:hover { background: #c9944e; border-color: #c9944e; }
+
+    footer { padding: 2rem 7%; border-top: 1px solid rgba(255,255,255,0.08); background: #162238; display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 0.62rem; color: rgba(240,236,228,0.4); letter-spacing: 0.1em; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) { .about-layout { grid-template-columns: 1fr; gap: 3rem; } .contact-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .hero { grid-template-columns: 1fr; } .hero-left { padding: 10rem 6% 3rem; } .hero-right { display: none; } .stats-bar { grid-template-columns: 1fr 1fr; } .skills-layout { grid-template-columns: 1fr; gap: 2.5rem; } .edu-grid { grid-template-columns: 1fr; } .projects-grid { grid-template-columns: 1fr !important; } nav { padding: 1.2rem 5%; } .nav-links { gap: 1.2rem; } .nav-links a:nth-child(n+5) { display: none; } section { padding: 5rem 5%; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="#">SB (PMP)®</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <div class="hero-eyebrow">PMP® Certified · 7+ Years</div>
+      <h1>Shilpa<br><em>Baddam</em></h1>
+      <div class="hero-title">PMO Lead &amp; Program Specialist · P2P · SAP ERP · Supply Chain</div>
+      <p class="hero-summary">Strategic PMO Lead governing Supply Chain, P2P, and Finance Operations across $10.5M+ portfolios. Expert in SAP S/4HANA enablement, process mining, and Power BI-driven executive reporting.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+        <a href="https://www.linkedin.com/in/shilpabaddam" target="_blank" rel="noopener" class="btn btn-icon" title="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" class="btn btn-resume" onclick="alert('Upload your resume PDF to enable this download. Replace the href with your resume URL.')">Download Resume ↓</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-graphic">
+        <div class="hero-circle-outer">
+          <div class="hero-circle-inner">
+            <div class="hero-photo-wrap">
+              <!-- TO ADD YOUR PHOTO: replace the placeholder div below with:
+                   <img class="hero-photo" src="YOUR_PHOTO_URL" alt="Shilpa Baddam" /> -->
+              <div class="hero-photo-placeholder">
+                <span>SB</span>
+                <small>Replace with your photo URL</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-num">7+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-num">$10.5M+</div><div class="stat-label">Portfolio Managed</div></div>
+      <div class="stat-item"><div class="stat-num">40%</div><div class="stat-label">Reporting Efficiency Gain</div></div>
+      <div class="stat-item"><div class="stat-num">95%</div><div class="stat-label">UAT Defect Resolution</div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT ME -->
+  <section id="about">
+    <div class="about-layout">
+      <div class="about-left reveal">
+        <div class="about-eyebrow">About Me</div>
+        <h2>Strategic PMO<br><em>Problem Solver</em></h2>
+        <div class="about-sub">PMP® · SAP Certified · Celonis Rising Star<br>Farmington Hills, MI · Open to Hybrid / Remote</div>
+      </div>
+      <div class="about-right reveal">
+        <p>As an <strong>MSc Information Systems graduate</strong> from Central Michigan University with a specialization in Business Data Analytics &amp; Project Management, I bring a rigorous academic foundation paired with 7+ years of hands-on experience governing enterprise programs.</p>
+        <p>I specialize in <strong>SAP S/4HANA-driven P2P transformations</strong>, PMO governance, and supply chain finance operations — turning complex, multi-stakeholder programs into measurable outcomes. My approach blends structured project delivery with AI-integrated process mining (Celonis) and Power BI analytics to drive data-driven executive decisions.</p>
+        <p>I have a proven track record of <strong>reducing reporting cycles by 40%</strong>, delivering 20% P2P efficiency gains, managing $10.5M+ portfolios, and resolving 95% of UAT defects before go-live. I thrive at the intersection of business strategy and operational execution.</p>
+        <div class="about-highlights">
+          <span class="about-highlight">PMP® Certified</span>
+          <span class="about-highlight">SAP S/4HANA</span>
+          <span class="about-highlight">Celonis Process Mining</span>
+          <span class="about-highlight">Power BI</span>
+          <span class="about-highlight">$10.5M+ Portfolio</span>
+          <span class="about-highlight">P2P Transformation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section id="expertise">
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Areas of Expertise</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="expertise-grid">
+      <div class="expertise-card reveal"><div class="expertise-icon">◈</div><h3>PMO Governance</h3><p>End-to-end program governance with RAID logs, stakeholder reporting, and portfolio visibility across $10.5M+ engagements.</p></div>
+      <div class="expertise-card reveal"><div class="expertise-icon">◉</div><h3>SAP S/4HANA</h3><p>Deep expertise in FI, CO, MM, SD modules — 3-way match (PO/GR/IR), invoice validation, UAT, and system integration support.</p></div>
+      <div class="expertise-card reveal"><div class="expertise-icon">◎</div><h3>P2P Optimization</h3><p>Procure-to-Pay transformation — invoice backlog remediation, no-touch processing, SOP standardization and workflow automation.</p></div>
+      <div class="expertise-card reveal"><div class="expertise-icon">⬡</div><h3>Data &amp; Analytics</h3><p>Power BI dashboards for executive KPI visibility, AI-integrated Process Mining (Celonis), SQL pipelines, and financial modeling.</p></div>
+      <div class="expertise-card reveal"><div class="expertise-icon">◇</div><h3>Business Analysis</h3><p>Requirements gathering, process mapping, business case development (RFID/AI), impact analysis, and cross-functional alignment.</p></div>
+      <div class="expertise-card reveal"><div class="expertise-icon">▣</div><h3>Vendor Management</h3><p>Contract negotiations, SLA enforcement, vendor performance KPIs, and supplier cost optimization with comparative modeling.</p></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-timeline">
+
+      <div class="exp-item reveal">
+        <div class="exp-header open" onclick="toggleExp(this)">
+          <div class="exp-header-left">
+            <div class="exp-meta"><span class="exp-company">Comerica Bank</span><span class="exp-period">Feb 2025 — Present</span></div>
+            <div class="exp-role">Project Manager &amp; Business Analyst — Finance &amp; Supply Chain Programs</div>
+            <div class="exp-location">Farmington Hills, MI, USA</div>
+          </div>
+          <div class="exp-chevron">▼</div>
+        </div>
+        <div class="exp-body open">
+          <div class="exp-body-inner">
+            <ul class="exp-bullets">
+              <li><span class="bullet-num">01</span>Directed cross-functional P2P and supply chain programs aligning procurement, finance, and operations to deliver projects within budget and timelines.</li>
+              <li><span class="bullet-num">02</span>Implemented PMO governance frameworks integrating RAID logs, risk controls, and stakeholder reporting for portfolio visibility and audit-ready execution.</li>
+              <li><span class="bullet-num">03</span>Optimized supplier cost strategies through comparative analysis and similar-item modeling, reducing procurement spend while maintaining SLA adherence.</li>
+              <li><span class="bullet-num">04</span>Leveraged SAP S/4HANA to validate 3-way match logic (PO/GR/IR) and perform root-cause analysis on blocked invoices and payment exceptions.</li>
+              <li><span class="bullet-num">05</span>Delivered executive Power BI dashboards enabling real-time KPI tracking, supplier readiness insights, and data-driven decision-making across enterprise operations.</li>
+              <li><span class="bullet-num">06</span>Integrated risk and control considerations into the purchasing lifecycle to ensure compliance with internal sourcing policies and audit standards.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-header" onclick="toggleExp(this)">
+          <div class="exp-header-left">
+            <div class="exp-meta"><span class="exp-company">Comerica Bank</span><span class="exp-period">Feb 2025 — Present</span></div>
+            <div class="exp-role">PMO Analyst — Finance &amp; Procurement Analytics</div>
+            <div class="exp-location">Farmington Hills, MI, USA</div>
+          </div>
+          <div class="exp-chevron">▼</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-body-inner">
+            <ul class="exp-bullets">
+              <li><span class="bullet-num">01</span>Developed SAP-driven analytics to evaluate supplier spend, invoice accuracy, and payment performance, improving financial transparency and operational decision-making.</li>
+              <li><span class="bullet-num">02</span>Automated procurement reporting workflows, reducing reporting cycle time by 40% through scalable Power BI dashboards.</li>
+              <li><span class="bullet-num">03</span>Defined KPIs for vendor performance, backlog reduction, and invoice efficiency, aligning analytics frameworks with enterprise financial objectives.</li>
+              <li><span class="bullet-num">04</span>Built financial and variance models to optimize pricing and tax analysis, reducing manual effort by 25% through process automation.</li>
+              <li><span class="bullet-num">05</span>Led UAT coordination and SOP development for P2P workflows ensuring standardized processes and seamless system adoption across finance teams.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-header" onclick="toggleExp(this)">
+          <div class="exp-header-left">
+            <div class="exp-meta"><span class="exp-company">Central Michigan University</span><span class="exp-period">Aug 2024 — Dec 2024</span></div>
+            <div class="exp-role">Project Lead / Project Coordinator</div>
+            <div class="exp-location">Mount Pleasant, MI, USA</div>
+          </div>
+          <div class="exp-chevron">▼</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-body-inner">
+            <ul class="exp-bullets">
+              <li><span class="bullet-num">01</span>Defined project scope, deliverables, and timelines ensuring alignment between procurement objectives and stakeholder expectations across multiple initiatives.</li>
+              <li><span class="bullet-num">02</span>Designed ERD and DFD system models to support P2P architecture, improving process clarity and integration across business and technical teams.</li>
+              <li><span class="bullet-num">03</span>Applied Agile Scrum practices including sprint planning and retrospectives, improving team productivity by 15% and delivering ahead of schedule.</li>
+              <li><span class="bullet-num">04</span>Automated reporting and data pipelines using SQL scripts to increase efficiency in monitoring product and vendor performance.</li>
+              <li><span class="bullet-num">05</span>Facilitated stakeholder presentations and status updates using Jira and Confluence to ensure 100% alignment on project health and schedule.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-header" onclick="toggleExp(this)">
+          <div class="exp-header-left">
+            <div class="exp-meta"><span class="exp-company">Indian School of Business</span><span class="exp-period">Nov 2017 — Jul 2023</span></div>
+            <div class="exp-role">Associate Project Lead — Finance Operations</div>
+            <div class="exp-location">Hyderabad, India</div>
+          </div>
+          <div class="exp-chevron">▼</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-body-inner">
+            <ul class="exp-bullets">
+              <li><span class="bullet-num">01</span>Managed $10.5M project portfolio, leading financial planning, budgeting, and forecasting initiatives that achieved a 10% cost reduction across operations.</li>
+              <li><span class="bullet-num">02</span>Optimized SAP P2P processes, improving invoice and payment workflows and delivering 20% operational efficiency gains.</li>
+              <li><span class="bullet-num">03</span>Directed vendor management and contract negotiations, enforcing SLA compliance to enhance service quality and third-party performance.</li>
+              <li><span class="bullet-num">04</span>Spearheaded RFID-enabled tracking pilot programs and automated data workflows to improve inventory accuracy and asset visibility.</li>
+              <li><span class="bullet-num">05</span>Led UAT for SAP enhancements, resolving 95% of defects pre-deployment to ensure stable, compliant, and audit-ready system releases.</li>
+              <li><span class="bullet-num">06</span>Standardized procurement process flows and SOPs, reducing operational redundancies by 20% across finance teams.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section id="projects">
+    <div class="section-header reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- AI Featured project -->
+      <div class="project-card reveal" style="border-color: rgba(99,102,241,0.3); background: #1c1f38;">
+        <div class="project-banner" style="background:linear-gradient(90deg,#6366f1,#8b5cf6); height: 5px;"></div>
+        <span class="project-relevance rel-ai">✦ AI-Powered</span>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org" style="border-color:rgba(99,102,241,0.4); color:#a5b4fc; background:rgba(99,102,241,0.12)">PMI · 2025</span><span class="project-year">Generative AI</span></div>
+          <h3>Applying Generative AI to PMO Governance &amp; Reporting</h3>
+          <p class="project-desc">Leveraging Generative AI frameworks (as studied in PMI's GenAI for PM certification) to enhance PMO workflows — from auto-generating stakeholder status reports and RAID summaries, to using AI prompts for risk identification, resource forecasting, and executive brief creation across supply chain programs.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Applied GenAI tools to accelerate PMO reporting and stakeholder communication cycles</div>
+            <div class="project-outcome">Used AI-assisted frameworks for risk scoring and dependency mapping across complex portfolios</div>
+            <div class="project-outcome">Explored LLM integration points within SAP and Power BI reporting environments</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">Generative AI</span><span class="project-tag">PMO Automation</span><span class="project-tag">LLM Tools</span><span class="project-tag">AI Reporting</span><span class="project-tag">Risk AI</span></div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-banner"></div>
+        <span class="project-relevance rel-core">★ Core PMO</span>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Comerica Bank</span><span class="project-year">2025 — Present</span></div>
+          <h3>P2P Governance &amp; Invoice Backlog Remediation</h3>
+          <p class="project-desc">Led end-to-end Procure-to-Pay transformation at Comerica Bank, resolving PO, pricing, and freight discrepancies to clear invoice backlogs and ensure compliant payment processing across finance workflows.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Validated 3-way match (PO/GR/IR) via SAP S/4HANA, reducing exception rates</div>
+            <div class="project-outcome">Established RAID-driven governance for audit-ready execution</div>
+            <div class="project-outcome">Standardized SOP documentation across P2P workflows</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">SAP S/4HANA</span><span class="project-tag">P2P</span><span class="project-tag">PMO</span><span class="project-tag">RAID</span><span class="project-tag">SOP</span></div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-banner teal"></div>
+        <span class="project-relevance rel-hot">🔥 High Demand</span>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Comerica Bank</span><span class="project-year">2025 — Present</span></div>
+          <h3>Executive Power BI Procurement Dashboard Suite</h3>
+          <p class="project-desc">Designed and deployed a Power BI dashboard suite providing real-time executive visibility into supplier readiness, GR/IR mismatches, blocked invoices, payment timelines, and cost impact across procurement operations.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Cut reporting cycle time by 40% through automated analytics</div>
+            <div class="project-outcome">Enabled real-time KPI tracking across supplier and finance ops</div>
+            <div class="project-outcome">Reduced manual effort by 25% via financial modeling automation</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">Power BI</span><span class="project-tag">Financial Modeling</span><span class="project-tag">KPI Analytics</span><span class="project-tag">Automation</span></div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-banner blue"></div>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Central Michigan University</span><span class="project-year">2024</span></div>
+          <h3>P2P System Architecture &amp; SQL Pipeline Automation</h3>
+          <p class="project-desc">Led full lifecycle for a P2P system design initiative — from requirements gathering through UAT — developing ERD and DFD models and automating vendor performance reporting via SQL data pipelines.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Improved team productivity by 15% using Agile Scrum sprints</div>
+            <div class="project-outcome">Delivered real-time vendor monitoring via automated SQL pipelines</div>
+            <div class="project-outcome">Created full architecture documentation for knowledge transfer</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">SQL</span><span class="project-tag">ERD / DFD</span><span class="project-tag">Agile Scrum</span><span class="project-tag">UAT</span></div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-banner rose"></div>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Indian School of Business</span><span class="project-year">2019 — 2023</span></div>
+          <h3>RFID Asset Tracking &amp; Inventory Visibility Pilot</h3>
+          <p class="project-desc">Designed and spearheaded an RFID deployment pilot to improve inventory accuracy and asset visibility, building the full business case for RFID/AI technology adoption aligned to enterprise ROI goals.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Built RFID/AI business case aligned to organizational ROI</div>
+            <div class="project-outcome">Reduced operational redundancies by 20% via standardized SOPs</div>
+            <div class="project-outcome">Automated data workflows to enhance asset traceability</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">RFID</span><span class="project-tag">Business Case</span><span class="project-tag">Process Automation</span><span class="project-tag">ROI Analysis</span></div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-banner emerald"></div>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Indian School of Business</span><span class="project-year">2017 — 2023</span></div>
+          <h3>SAP Finance &amp; $10.5M Portfolio Operations Program</h3>
+          <p class="project-desc">Governed a $10.5M multi-workstream portfolio encompassing financial planning, budgeting, SAP P2P optimization, vendor contract management, and UAT for SAP system enhancements.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">10% cost reduction through portfolio financial planning</div>
+            <div class="project-outcome">20% efficiency gain in SAP payment and invoicing workflows</div>
+            <div class="project-outcome">95% UAT defect resolution pre-deployment</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">SAP S/4HANA</span><span class="project-tag">Portfolio Mgmt</span><span class="project-tag">Budgeting</span><span class="project-tag">UAT</span></div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-banner violet"></div>
+        <span class="project-relevance rel-ai">✦ AI-Powered</span>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Cross-Org</span><span class="project-year">2022 — Present</span></div>
+          <h3>AI-Integrated Process Mining with Celonis</h3>
+          <p class="project-desc">Applied AI-integrated Process Mining using Celonis to audit and optimize procurement and finance workflows, identifying bottlenecks and automation opportunities across SAP P2P operations.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Earned Celonis Business &amp; Technical Process Mining Rising Star certs</div>
+            <div class="project-outcome">Automated conformance checking across P2P process cycles</div>
+            <div class="project-outcome">Reduced invoice exceptions through workflow deviation analysis</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">Celonis</span><span class="project-tag">Process Mining</span><span class="project-tag">AI Integration</span><span class="project-tag">Automation</span></div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-banner amber"></div>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Indian School of Business</span><span class="project-year">2020 — 2022</span></div>
+          <h3>Vendor SLA Compliance &amp; Contract Lifecycle Management</h3>
+          <p class="project-desc">Directed an enterprise-wide vendor management initiative, renegotiating contracts and establishing an SLA enforcement framework with real-time KPI dashboards to monitor third-party supply chain performance.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Improved service quality through structured SLA compliance monitoring</div>
+            <div class="project-outcome">Reduced vendor-related operational delays via proactive risk management</div>
+            <div class="project-outcome">Built Power BI dashboards for live vendor KPI and spend visibility</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">Vendor Mgmt</span><span class="project-tag">SLA Compliance</span><span class="project-tag">Contract Lifecycle</span><span class="project-tag">Power BI</span></div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-banner sky"></div>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Comerica Bank</span><span class="project-year">2025 — Present</span></div>
+          <h3>Supplier Readiness &amp; Purchasing Cost Optimization</h3>
+          <p class="project-desc">Managed supplier workstreams using comparative cost analysis and similar-item modeling to optimize procurement spend while protecting delivery lead times across enterprise purchasing operations.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Reduced procurement spend through data-driven supplier cost modeling</div>
+            <div class="project-outcome">Maintained SLA adherence and delivery timelines across sourcing programs</div>
+            <div class="project-outcome">Integrated supplier capacity constraints into RAID-based project plans</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">Cost Analysis</span><span class="project-tag">Supplier Mgmt</span><span class="project-tag">RAID Logs</span><span class="project-tag">Procurement</span></div>
+        </div>
+      </div>
+
+      <!-- NEW: Risk Management -->
+      <div class="project-card reveal">
+        <div class="project-banner" style="background:linear-gradient(90deg,#ef4444,#f97316)"></div>
+        <span class="project-relevance rel-core">★ Core PMO</span>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Cross-Org</span><span class="project-year">2017 — Present</span></div>
+          <h3>Risk Register &amp; RAID Governance Framework</h3>
+          <p class="project-desc">Designed and managed enterprise-grade RAID (Risk, Action, Issue, Dependency) frameworks across multiple programs, enabling proactive risk identification, escalation pathways, and mitigation tracking to ensure zero-surprise project delivery.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Maintained live risk registers across $10.5M+ portfolios with structured mitigation plans</div>
+            <div class="project-outcome">Reduced unplanned escalations through early issue identification and stakeholder alignment</div>
+            <div class="project-outcome">Standardized RAID templates adopted across cross-functional finance and procurement teams</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">Risk Management</span><span class="project-tag">RAID Logs</span><span class="project-tag">PMO</span><span class="project-tag">Governance</span><span class="project-tag">Escalation Mgmt</span></div>
+        </div>
+      </div>
+
+      <!-- NEW: Soft Savings -->
+      <div class="project-card reveal">
+        <div class="project-banner" style="background:linear-gradient(90deg,#10b981,#14b8a6)"></div>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Indian School of Business · Comerica Bank</span><span class="project-year">2019 — Present</span></div>
+          <h3>Soft Savings Identification &amp; Cost Avoidance Analysis</h3>
+          <p class="project-desc">Led structured soft savings programs to identify and quantify cost avoidance opportunities across procurement and finance operations — including vendor renegotiations, process consolidation, and elimination of redundant spend that didn't appear in hard cost reductions.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Quantified soft savings across supplier renegotiations and process consolidation initiatives</div>
+            <div class="project-outcome">Built cost avoidance dashboards to track realized vs. projected savings for leadership review</div>
+            <div class="project-outcome">Aligned soft savings metrics with overall procurement ROI reporting frameworks</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">Soft Savings</span><span class="project-tag">Cost Avoidance</span><span class="project-tag">ROI Analysis</span><span class="project-tag">Procurement</span><span class="project-tag">Financial Modeling</span></div>
+        </div>
+      </div>
+
+      <!-- NEW: Business Case Evaluations -->
+      <div class="project-card reveal">
+        <div class="project-banner" style="background:linear-gradient(90deg,#6366f1,#8b5cf6)"></div>
+        <span class="project-relevance rel-ai">✦ AI Era Skill</span>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Indian School of Business · CMU</span><span class="project-year">2020 — 2024</span></div>
+          <h3>Business Case Development &amp; Evaluation Framework</h3>
+          <p class="project-desc">Developed and evaluated comprehensive business cases for technology adoption initiatives including RFID deployment, AI-integrated process mining, and SAP automation — covering financial modeling, cost-benefit analysis, scenario planning, and stakeholder sign-off packages.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Built multi-scenario financial models for RFID and AI automation investments</div>
+            <div class="project-outcome">Secured executive sponsorship through structured cost-benefit and ROI analysis</div>
+            <div class="project-outcome">Evaluated competing vendor proposals and technology alternatives for procurement decisions</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">Business Case</span><span class="project-tag">Cost-Benefit Analysis</span><span class="project-tag">Scenario Planning</span><span class="project-tag">ROI</span><span class="project-tag">Stakeholder Sign-off</span></div>
+        </div>
+      </div>
+
+      <!-- NEW: KPI Framework -->
+      <div class="project-card reveal">
+        <div class="project-banner" style="background:linear-gradient(90deg,#f59e0b,#eab308)"></div>
+        <span class="project-relevance rel-hot">🔥 High Demand</span>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Comerica Bank · ISB</span><span class="project-year">2018 — Present</span></div>
+          <h3>Enterprise KPI Framework &amp; Performance Analytics</h3>
+          <p class="project-desc">Designed enterprise-wide KPI frameworks for procurement, finance operations, and vendor management — defining metrics, data sources, measurement cadences, and Power BI visualizations to give leadership a single source of truth for performance health.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Defined 30+ KPIs spanning invoice accuracy, vendor performance, and backlog reduction</div>
+            <div class="project-outcome">Built automated Power BI scorecards refreshing in real time from SAP and ERP data sources</div>
+            <div class="project-outcome">Enabled data-driven governance reviews with consistent executive-level metrics</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">KPI Design</span><span class="project-tag">Power BI</span><span class="project-tag">SAP Analytics</span><span class="project-tag">Governance</span><span class="project-tag">Scorecards</span></div>
+        </div>
+      </div>
+
+      <!-- NEW: Case Studies & Scenarios -->
+      <div class="project-card reveal">
+        <div class="project-banner" style="background:linear-gradient(90deg,#0ea5e9,#06b6d4)"></div>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">CMU · Cross-Org</span><span class="project-year">2023 — 2024</span></div>
+          <h3>Case Study Design &amp; Business Scenario Testing</h3>
+          <p class="project-desc">Designed structured business case studies and end-to-end scenario frameworks to validate process changes, test system configurations, and evaluate operational decisions — covering P2P workflows, supply chain disruptions, and financial exception handling under various business conditions.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Authored multi-scenario test cases covering P2P edge cases, invoice exceptions, and system failures</div>
+            <div class="project-outcome">Validated business process changes against defined acceptance criteria across UAT cycles</div>
+            <div class="project-outcome">Produced case study documentation used for training, stakeholder alignment, and audit readiness</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">Case Study Design</span><span class="project-tag">Scenario Testing</span><span class="project-tag">UAT</span><span class="project-tag">Process Validation</span><span class="project-tag">Documentation</span></div>
+        </div>
+      </div>
+
+      <!-- NEW: CMU Collab with Ramya - Data Analytics -->
+      <div class="project-card reveal">
+        <div class="project-banner" style="background:linear-gradient(90deg,#ec4899,#f43f5e)"></div>
+        <span class="project-relevance rel-trend">◈ Trending</span>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Central Michigan University</span><span class="project-year">2024 · Collaborative</span></div>
+          <h3>ETL Pipeline &amp; Analytics Infrastructure for P2P Reporting</h3>
+          <p class="project-desc">Collaborated on building a structured ETL data pipeline and analytics infrastructure to support procurement and vendor performance reporting — combining SQL-based data extraction with visualization layers for operational decision-making across the P2P cycle.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Designed data flow from source systems to reporting layer with clean transformation logic</div>
+            <div class="project-outcome">Enabled automated refresh of procurement dashboards across vendor and invoice datasets</div>
+            <div class="project-outcome">Documented data dictionaries and pipeline architecture for maintainability and handoff</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">ETL Pipelines</span><span class="project-tag">SQL</span><span class="project-tag">Data Analytics</span><span class="project-tag">Reporting</span><span class="project-tag">Collaboration</span></div>
+        </div>
+      </div>
+
+      <!-- NEW: CMU Collab with Ramya - Process Improvement -->
+      <div class="project-card reveal">
+        <div class="project-banner" style="background:linear-gradient(90deg,#84cc16,#22c55e)"></div>
+        <div class="project-body">
+          <div class="project-meta"><span class="project-org">Central Michigan University</span><span class="project-year">2024 · Collaborative</span></div>
+          <h3>Operational Process Improvement &amp; Efficiency Study</h3>
+          <p class="project-desc">Co-led a cross-functional process improvement study at CMU examining operational inefficiencies in procurement and information systems workflows — applying current and future-state process mapping, gap analysis, and data-driven recommendations to drive measurable efficiency gains.</p>
+          <div class="project-outcomes">
+            <div class="project-outcome">Mapped current-state workflows and identified bottlenecks using process mining and DFD analysis</div>
+            <div class="project-outcome">Developed future-state recommendations with implementation roadmap and KPI targets</div>
+            <div class="project-outcome">Produced a research-grade process improvement report used for academic and professional validation</div>
+          </div>
+          <div class="project-tags"><span class="project-tag">Process Mapping</span><span class="project-tag">Gap Analysis</span><span class="project-tag">Efficiency Study</span><span class="project-tag">DFD</span><span class="project-tag">Collaboration</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header reveal">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-layout">
+      <div class="reveal">
+        <div class="skill-group">
+          <h3>ERP &amp; Systems</h3>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">SAP S/4HANA</span><span class="skill-tag highlight">SAP FI / CO</span><span class="skill-tag highlight">SAP MM / SD</span><span class="skill-tag">SAP VIM</span><span class="skill-tag">3-Way Match (PO/GR/IR)</span><span class="skill-tag">AMS Coordination</span><span class="skill-tag">RFID Execution</span>
+          </div>
+        </div>
+        <br>
+        <div class="skill-group">
+          <h3>Data &amp; Analytics</h3>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">Power BI</span><span class="skill-tag highlight">Celonis (Process Mining)</span><span class="skill-tag">Tableau</span><span class="skill-tag">SQL</span><span class="skill-tag">Advanced Excel</span><span class="skill-tag">Financial Modeling</span><span class="skill-tag">KPI Analytics</span>
+          </div>
+        </div>
+        <br>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">JIRA</span><span class="skill-tag">Confluence</span><span class="skill-tag">Microsoft Project</span><span class="skill-tag">MS Teams</span><span class="skill-tag">Salesforce</span><span class="skill-tag">Slack</span><span class="skill-tag">GitHub</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="skill-group">
+          <h3>Project &amp; Program Management</h3>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">PMO Governance</span><span class="skill-tag highlight">Agile / Scrum</span><span class="skill-tag">Waterfall</span><span class="skill-tag">RAID Logs</span><span class="skill-tag">Stakeholder Management</span><span class="skill-tag">Risk Management</span><span class="skill-tag">Change Management</span><span class="skill-tag">Capacity Planning</span>
+          </div>
+        </div>
+        <br>
+        <div class="skill-group">
+          <h3>Business Analysis</h3>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">P2P Optimization</span><span class="skill-tag">Requirements Gathering</span><span class="skill-tag">Process Mapping</span><span class="skill-tag">ERD / DFD</span><span class="skill-tag">UAT</span><span class="skill-tag">SOP Development</span><span class="skill-tag">Business Case Dev</span><span class="skill-tag">Invoice Backlog</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-header reveal">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Certifications</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-badge">◈</div>
+        <h3>Project Management Professional (PMP)®</h3>
+        <p>Project Management Institute (PMI)</p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge">◉</div>
+        <h3>SAP ERP Certified Professional</h3>
+        <p>SAP — S/4HANA</p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge">⬡</div>
+        <h3>Business Process Mining</h3>
+        <p>Rising Star Certification — Celonis</p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge">◎</div>
+        <h3>Technical Process Mining</h3>
+        <p>Rising Star Certification — Celonis</p>
+      </div>
+      <div class="cert-card reveal cert-featured">
+        <div class="cert-badge cert-badge-ai">✦</div>
+        <div class="cert-new-badge">New</div>
+        <h3>Generative AI for Project Managers</h3>
+        <p>PMI.org — Project Management Institute</p>
+      </div>
+      <div class="cert-card reveal cert-featured">
+        <div class="cert-badge cert-badge-ai">◑</div>
+        <div class="cert-new-badge">New</div>
+        <h3>Google Data Analytics Certificate</h3>
+        <p>Google — Coursera Professional Certificate</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-header reveal">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-degree">MSc, Information Systems</div>
+        <div class="edu-school">Central Michigan University</div>
+        <div class="edu-detail">Business Data Analytics &amp; Project Management · GPA 3.72/4.0 · Dec 2024 · Mount Pleasant, MI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-center reveal">
+      <h2 class="contact-h-top">Let's Work</h2>
+      <h2 class="contact-h-italic">Together</h2>
+      <p class="contact-tagline">Open to PMO, Program Management, and Business Analyst roles in supply chain,<br>finance ops, and SAP-driven transformations.</p>
+      <div class="contact-links-row">
+        <a class="contact-chip" href="mailto:shilpamohanreddybaddam@gmail.com">
+          <span>✉</span> shilpamohanreddybaddam@gmail.com
+        </a>
+        <a class="contact-chip" href="tel:3133709213">
+          <span>☎</span> (313) 370-9213
+        </a>
+        <a class="contact-chip" href="https://www.linkedin.com/in/shilpabaddam" target="_blank" rel="noopener">
+          <span>◎</span> linkedin.com/in/shilpabaddam
+        </a>
+      </div>
+      <a href="mailto:shilpamohanreddybaddam@gmail.com" class="btn btn-primary contact-send">Send a Message</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2025 Shilpa Baddam (PMP)®</span>
+    <span>PMO · P2P · SAP S/4HANA · Farmington Hills, MI</span>
+  </footer>
+
+  <script>
+    function toggleExp(header) {
+      const body = header.nextElementSibling;
+      const isOpen = header.classList.contains('open');
+      header.classList.toggle('open', !isOpen);
+      body.classList.toggle('open', !isOpen);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.expertise-grid, .cert-grid, .projects-grid').forEach(grid => {
+      grid.querySelectorAll('.reveal').forEach((card, i) => {
+        card.style.transitionDelay = `${i * 70}ms`;
+      });
+    });
+
+    function handleFormSubmit(btn) {
+      btn.textContent = 'Message Sent!';
+      btn.style.background = '#34d399';
+      setTimeout(() => {
+        btn.innerHTML = 'Send Message &nbsp;&#10148;';
+        btn.style.background = '';
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
